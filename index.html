@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOUR NAME — Fall/Winter Lookbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Newsreader:ital,wght@0,400;1,400&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E4E6E8; --fg:#101114; --accent:#2338D8;
+  --display:'Big Shoulders Display','Impact',sans-serif;
+  --serif:'Newsreader',Georgia,serif;
+  --sans:'Inter Tight',system-ui,sans-serif;
+  --pad:clamp(16px,4vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.5;overflow-x:hidden;
+     transition:background .8s ease,color .8s ease}
+body.loading{overflow:hidden}
+a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* film grain over everything */
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.16;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+
+/* ---------- loader (the one big entrance) ---------- */
+.loader{position:fixed;inset:0;z-index:100;background:#101114;color:#E4E6E8;display:grid;place-items:center;
+  transition:transform 1s cubic-bezier(.77,0,.18,1)}
+.loader.out{transform:translateY(-100%)}
+.loader b{font-family:var(--display);font-weight:900;font-size:clamp(6rem,30vw,22rem);line-height:.8}
+.loader p{font-family:var(--serif);font-style:italic;font-size:1.3rem;text-align:center;margin-top:12px}
+
+/* ---------- cursor + progress ---------- */
+.cur{position:fixed;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#fff;mix-blend-mode:difference;
+  z-index:95;pointer-events:none;display:grid;place-items:center;transition:width .25s,height .25s;font:600 .7rem var(--sans);color:#000}
+.cur.big{width:84px;height:84px}
+.bar{position:fixed;top:0;left:0;height:5px;width:0;background:var(--accent);z-index:50}
+@media(hover:none){.cur{display:none}}
+
+/* ---------- nav ---------- */
+nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;
+  padding:18px var(--pad);mix-blend-mode:difference;color:#fff;font-weight:600}
+nav a{text-decoration:none;margin-left:22px}
+nav a:first-child{margin:0;font-family:var(--display);font-size:1.6rem;letter-spacing:.05em}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;padding:90px var(--pad) 30px;overflow:hidden}
+.hero h1{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.8;position:relative;z-index:5;
+  font-size:clamp(5.5rem,25vw,26rem);mix-blend-mode:normal}
+.hero h1 span{display:block;overflow:hidden;padding-top:.04em}
+.hero h1 i{display:block;font-style:normal;transform:translateY(110%)}
+.hero h1 span:nth-child(2) i{-webkit-text-stroke:3px var(--fg);color:transparent}
+body.go .hero h1 i{animation:up 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+body.go .hero h1 span:nth-child(2) i{animation-delay:.15s}
+@keyframes up{to{transform:none}}
+.pic{position:absolute;object-fit:cover;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);opacity:0;transition:opacity .9s .5s,transform .5s}
+body.go .pic{opacity:1}
+.p1{right:9vw;top:80px;height:66vh;aspect-ratio:3/4;transform:rotate(4deg);z-index:2}
+.p2{right:34vw;top:150px;height:40vh;aspect-ratio:3/4;transform:rotate(-7deg);z-index:1}
+.p3{right:3vw;bottom:14vh;height:30vh;aspect-ratio:3/4;transform:rotate(9deg);z-index:3}
+.note{position:absolute;left:var(--pad);top:120px;max-width:300px;font-family:var(--serif);font-style:italic;font-size:1.4rem;z-index:5}
+.badge{position:absolute;left:36vw;top:55vh;width:150px;z-index:6;animation:spin 14s linear infinite}
+.badge text{font:800 15px var(--display);letter-spacing:.14em;fill:var(--fg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sticker{position:absolute;z-index:6;background:var(--accent);color:#fff;font:800 1.2rem var(--display);padding:6px 14px;
+  transform:rotate(-8deg);left:var(--pad);top:230px;letter-spacing:.06em}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--fg);color:var(--bg);overflow:hidden;white-space:nowrap;padding:14px 0;
+  font:800 2rem var(--display);transition:background .8s,color .8s}
+.ticker div{display:inline-block;animation:slide 30s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- manifesto (words light up on scroll) ---------- */
+.manifesto{padding:clamp(70px,12vw,170px) var(--pad)}
+.manifesto p{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.95;
+  font-size:clamp(2.6rem,8vw,8rem);max-width:18ch}
+.manifesto span{opacity:.15;transition:opacity .3s}
+.manifesto span.on{opacity:1}
+
+/* ---------- lookbook ---------- */
+.lookbook{display:grid;grid-template-columns:minmax(260px,5fr) 7fr;gap:clamp(20px,4vw,64px);padding:60px var(--pad) 120px}
+h2.big{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(3.2rem,9vw,8rem);line-height:.88;margin-bottom:26px}
+.looks{list-style:none;border-top:2px solid var(--fg)}
+.looks button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding:16px 4px;border-bottom:2px solid var(--fg);font:800 clamp(1.8rem,3.4vw,3rem) var(--display);text-transform:uppercase;
+  transition:padding .35s,background .35s,color .35s}
+.looks small{font:italic 400 1.05rem var(--serif);text-transform:none;opacity:.75}
+.looks button:hover,.looks button[aria-selected="true"]{padding-left:22px;background:var(--fg);color:var(--bg)}
+.detail{margin-top:26px;font-family:var(--serif);font-size:1.25rem;max-width:44ch}
+.swatches{display:flex;gap:8px;margin:16px 0}
+.swatches i{width:30px;height:30px;border-radius:50%;border:2px solid var(--fg)}
+.detail ul{list-style:none;font:400 .98rem var(--sans)}
+.detail li{padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 35%,transparent);display:flex;justify-content:space-between}
+.detail li em{font:italic 400 .95rem var(--serif);opacity:.7}
+.stage{position:sticky;top:70px;align-self:start;perspective:1000px}
+.frame{position:relative;aspect-ratio:3/4;max-height:86vh;margin-inline:auto;overflow:hidden;cursor:none;
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.6);transition:transform .15s ease-out;transform-style:preserve-3d}
+.frame img{width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform .9s}
+.frame.swap img{opacity:0;transform:scale(1.07)}
+.tag{position:absolute;left:14px;bottom:14px;background:var(--bg);color:var(--fg);padding:8px 14px;font:800 1.4rem var(--display);transition:background .8s,color .8s}
+.hype{position:absolute;right:-6px;top:26px;background:var(--fg);color:var(--bg);font:800 1.1rem var(--display);padding:6px 16px;transform:rotate(6deg);z-index:2}
+
+
+/* ---------- spec sheet + hotspots ---------- */
+.why{font:1.25rem/1.4 var(--serif)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chips span{border:2px solid var(--fg);padding:3px 12px;font:800 1rem var(--display);text-transform:uppercase;letter-spacing:.04em}
+.sh{font:900 1.9rem var(--display);text-transform:uppercase;margin:26px 0 10px;border-bottom:2px solid var(--fg);padding-bottom:4px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.pc{display:flex;gap:10px;align-items:center;font:600 .85rem/1.25 var(--sans)}
+.pc i{width:38px;height:38px;border-radius:50%;border:2px solid var(--fg);flex:none}
+.pc small{display:block;font:400 .78rem var(--sans);opacity:.75}
+.spec article{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 8px;border-bottom:1px solid color-mix(in srgb,var(--fg) 30%,transparent);cursor:pointer;transition:background .3s}
+.spec article.on{background:color-mix(in srgb,var(--fg) 14%,transparent)}
+.spec .n{width:30px;height:30px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font:800 1rem var(--display)}
+.spec em{font:italic 400 .95rem var(--serif);opacity:.75}
+.spec h4{font:800 1.5rem/1 var(--display);text-transform:uppercase;margin:2px 0 6px}
+.spec p{font:400 .93rem/1.4 var(--sans);max-width:46ch}
+.spec .meta{display:flex;align-items:center;gap:8px;font:600 .85rem var(--sans);margin-bottom:4px}
+.spec .meta i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--fg)}
+.how{margin-top:22px;padding:16px 18px;border:2px dashed var(--fg);font:1.1rem/1.4 var(--serif)}
+.hs{position:absolute;inset:0;z-index:3}
+.hs button{all:unset;position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--bg);color:var(--fg);
+  font:800 1rem var(--display);display:grid;place-items:center;cursor:pointer;animation:pulse 2.2s infinite;transition:transform .25s,background .25s}
+.hs button.on{background:var(--accent);color:#fff;transform:scale(1.3);animation:none;z-index:2}
+.hs button b{position:absolute;left:40px;top:50%;transform:translateY(-50%);background:var(--bg);color:var(--fg);padding:3px 10px;
+  font:800 .95rem var(--display);text-transform:uppercase;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s}
+.hs button.on b{opacity:1}
+.frame.swap .hs{opacity:0}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
+
+/* ---------- filmstrip ---------- */
+.strip{overflow:hidden;padding:30px 0;border-block:2px solid var(--fg)}
+.strip div{display:flex;gap:16px;width:max-content;animation:slide 40s linear infinite}
+.strip:hover div{animation-play-state:paused}
+.strip img{height:44vh;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) contrast(1.15);transition:filter .4s;cursor:none}
+.strip img:hover{filter:none}
+
+/* ---------- style DNA ---------- */
+.dna{padding:clamp(60px,10vw,140px) var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,80px)}
+.dna p{font:clamp(1.3rem,2.2vw,1.9rem)/1.35 var(--serif);max-width:32ch}
+.row{margin-bottom:22px}
+.row div:first-child{display:flex;justify-content:space-between;font:800 1.6rem var(--display);text-transform:uppercase}
+.track{height:14px;border:2px solid var(--fg);margin-top:6px}
+.track i{display:block;height:100%;width:0;background:var(--accent);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- AI + contact ---------- */
+.ia{background:var(--fg);color:var(--bg);padding:clamp(60px,9vw,130px) var(--pad);transition:background .8s,color .8s}
+.ia h2{font:900 clamp(3rem,10vw,9rem)/.88 var(--display);text-transform:uppercase;margin-bottom:24px}
+.ia p{font:1.35rem/1.4 var(--serif);max-width:52ch}
+.ia a{display:inline-block;margin-top:28px;padding:16px 34px;border:2px solid currentColor;text-decoration:none;font-weight:600;transition:background .3s,color .3s}
+.ia a:hover{background:var(--bg);color:var(--fg)}
+footer{padding:22px var(--pad);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.9rem}
+
+/* ---------- lightbox ---------- */
+dialog{border:none;background:#000e;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:3vh 3vw;display:none;place-items:center}
+dialog[open]{display:grid}
+dialog img{max-height:94vh;max-width:94vw;object-fit:contain}
+dialog button{position:fixed;top:18px;right:22px;background:#fff;border:0;font:600 1rem var(--sans);padding:10px 16px;cursor:pointer}
+
+@media(max-width:820px){
+  .p1{height:44vh;right:4vw;top:70px}.p2{display:none}.p3{height:22vh;bottom:30vh}
+  .badge{width:110px;left:auto;right:4vw;top:52vh}.note{top:auto;bottom:34vh}.sticker{top:auto;bottom:46vh}
+  .lookbook,.dna{grid-template-columns:1fr}.stage{position:relative;top:0;order:-1}
+  .strip img{height:34vh}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 i{transform:none}.pic{opacity:1}}
+</style>
+</head>
+<body class="loading">
+
+<div class="loader" id="loader"><div><b id="count">0</b><p>Fall / Winter lookbook loading…</p></div></div>
+<div class="cur" id="cur"></div><div class="bar" id="bar"></div>
+
+<nav aria-label="Main">
+  <a href="#top">YN</a>
+  <div><a href="#lookbook">Looks</a><a href="#dna">Style DNA</a><a href="#ai">AI</a></div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <p class="note">Four looks. One rule: the clothes talk before I do.</p>
+  <span class="sticker">FW 2026</span>
+  <img class="pic p2" src="3.jpeg" alt="Knicks sweatshirt look" data-cur="LOOK">
+  <img class="pic p1" src="1.jpeg" alt="Distressed brown bomber jacket look" data-cur="LOOK">
+  <img class="pic p3" src="4.jpeg" alt="Ed Hardy hoodie look" data-cur="LOOK">
+  <svg class="badge" viewBox="0 0 150 150" aria-hidden="true">
+    <defs><path id="c" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
+    <text><textPath href="#c">NEW DROP ✦ NEW DROP ✦ NEW DROP ✦ NEW DROP ✦</textPath></text>
+  </svg>
+  <h1><span><i>My</i></span><span><i>Style</i></span></h1>
+</header>
+
+<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+<main>
+<!-- ================= MANIFESTO ================= -->
+<section class="manifesto" aria-label="Manifesto">
+  <p id="mani">Thrifted soul. Street attitude. Clean details. I do not follow trends, I wear them my way.</p>
+</section>
+
+<!-- ================= LOOKBOOK ================= -->
+<section class="lookbook" id="lookbook">
+  <div>
+    <h2 class="big">The<br>Looks</h2>
+    <ul class="looks" id="looks" role="tablist" aria-label="Choose a look"></ul>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </div>
+  <div class="stage">
+    <div class="frame" id="frame" data-cur="ZOOM">
+      <span class="hype" id="hype"></span>
+      <img id="lookImg" src="1.jpeg" alt="">
+      <div class="hs" id="hs"></div>
+      <span class="tag" id="tag"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FILMSTRIP ================= -->
+<section class="strip" aria-label="Photo strip"><div id="strip"></div></section>
+
+<!-- ================= STYLE DNA ================= -->
+<section class="dna" id="dna">
+  <div>
+    <h2 class="big">Style<br>DNA</h2>
+    <p>Fashion is how I tell my story without saying a word. Edit this text with your real story: when you fell in love with fashion, who inspires you and where you want to go.</p>
+  </div>
+  <div id="bars" style="align-self:center"></div>
+</section>
+
+<!-- ================= AI ================= -->
+<section class="ia" id="ai">
+  <h2>Built with<br>AI</h2>
+  <p>I designed this site together with Claude, an AI assistant from Anthropic. I brought the photos, the taste and the decisions. The AI helped write the HTML, CSS and JavaScript.</p>
+  <a href="mailto:youremail@example.com">Work with me</a>
+</section>
+</main>
+
+<footer><span>© 2026 YOUR NAME</span><span>Instagram: @yourhandle</span></footer>
+<dialog id="lb" aria-label="Enlarged photo"><button id="close">Close</button><img id="big" alt=""></dialog>
+
+<script>
+/* ==========================================================
+   EDIT HERE: your looks. bg/fg/accent = page colors per look.
+   ========================================================== */
+const LOOKS = [
+  { img:"1.jpeg", name:"Bomber", sub:"distressed leather", bg:"#B4532A", fg:"#14100D", accent:"#14100D", hype:"RUST & RIOT",
+    text:"Everything is black and charcoal except one loud piece: a weathered rust-brown bomber. The jacket gets the attention, the rest of the outfit keeps it grounded.",
+    chips:["Vibe: dark vintage","Occasion: night out","Season: fall","Fit: relaxed bottom, cropped top"],
+    palette:[["Rust Brown","#A8522B"],["Jet Black","#121212"],["Washed Charcoal","#4B4B4E"],["Silver","#C4C7CC"]],
+    how:"Keep the shoes and layers dark. The faded jacket already has enough texture, so skip extra prints.",
+    pieces:[
+      {part:"Outerwear",name:"Distressed bomber jacket",color:"Rust brown",hex:"#A8522B",fabric:"Leather-look with an acid-wash, worn-in finish",fit:"Cropped, boxy",note:"Silver front zip, V-neck opening and black ribbed cuffs and hem that match the black underneath.",x:37,y:49},
+      {part:"Top",name:"Textured knit polo",color:"Black",hex:"#121212",fabric:"Knit with a subtle pattern",fit:"Regular",note:"Buttoned up under the jacket as a dark base that makes the rust pop.",x:52,y:37},
+      {part:"Bottoms",name:"Baggy faded jeans",color:"Washed charcoal",hex:"#4B4B4E",fabric:"Denim, stone-wash",fit:"Wide leg, stacked at the ankle",note:"The grey wash keeps the look soft instead of full black.",x:40,y:76},
+      {part:"Headwear",name:"Black cap",color:"Black",hex:"#121212",fabric:"Cotton twill",fit:"Curved brim",note:"Tone-on-tone lettering across the front, so it adds detail without adding color.",x:42,y:19},
+      {part:"Accessory",name:"Over-ear headphones",color:"Black",hex:"#121212",fabric:"Plastic and foam",fit:"Worn around the neck",note:"A streetwear detail that frames the collar.",x:41,y:33},
+      {part:"Accessory",name:"Vintage-style watch",color:"Silver and cream",hex:"#C4C7CC",fabric:"Steel case, light dial",fit:"Left wrist",note:"With the silver ring and black beaded bracelet, it ties in the zipper color.",x:39,y:62}
+    ]},
+  { img:"2.jpeg", name:"Forest", sub:"flannel & black", bg:"#1F3B2D", fg:"#EEF2E9", accent:"#C9D6A3", hype:"CABIN CORE",
+    text:"A deep green plaid shirt over washed-black denim. It is the cleanest and most classic look of the four, built on a single pattern and no extras.",
+    chips:["Vibe: classic, clean","Occasion: school, dinner","Season: fall / winter","Fit: oversized top, slim bottom"],
+    palette:[["Pine Green","#1F3B2D"],["Moss Tan","#8C8A63"],["Cream Line","#E6E2CF"],["Washed Black","#1A1A1C"]],
+    how:"Wear the top untucked and the jeans slim. The loose shirt over the narrow leg makes a clean silhouette.",
+    pieces:[
+      {part:"Top",name:"Plaid flannel button-down",color:"Pine green with tan and cream lines",hex:"#1F3B2D",fabric:"Brushed cotton flannel",fit:"Oversized, long sleeve",note:"Button-down collar, with a dark green tee or layer showing at the neckline.",x:47,y:33},
+      {part:"Bottoms",name:"Straight-leg jeans",color:"Washed black",hex:"#1A1A1C",fabric:"Denim with light fade",fit:"Straight, slim",note:"Keeps the green as the only color in the outfit.",x:48,y:62},
+      {part:"Accessory",name:"Leather belt",color:"Black",hex:"#111111",fabric:"Leather, textured",fit:"Square silver buckle",note:"A small formal detail that sharpens the casual flannel.",x:51,y:47},
+      {part:"Shoes",name:"Chunky derby shoes",color:"Black",hex:"#111111",fabric:"Smooth leather",fit:"Lace-up, thick sole",note:"The grey translucent sole adds a modern edge to a classic shoe.",x:40,y:89}
+    ]},
+  { img:"3.jpeg", name:"New York", sub:"Knicks & collar", bg:"#2338D8", fg:"#F4F6FF", accent:"#F58426", hype:"CITY BOY",
+    text:"A New York Knicks crewneck over a crisp white collar. It is sports fan meets preppy student, with royal blue and orange pulled straight from the team colors.",
+    chips:["Vibe: preppy sporty","Occasion: campus, game day","Season: spring / fall","Fit: oversized and baggy"],
+    palette:[["Royal Blue","#2B45C8"],["Heather Grey","#BFC2C6"],["Dark Indigo","#1E3560"],["Crisp White","#F4F4F2"],["Knicks Orange","#F58426"]],
+    how:"The white collar is the trick. It turns a gym sweatshirt into a styled layer. Keep the jeans dark so the grey and blue stay in front.",
+    pieces:[
+      {part:"Top",name:"New York Knicks crewneck",color:"Heather grey with blue sleeve stripes",hex:"#BFC2C6",fabric:"Cotton fleece",fit:"Oversized, ribbed cuffs",note:"Arched New York Knicks lettering in blue and the team logo in orange on the chest.",x:33,y:46},
+      {part:"Layer",name:"White collared shirt",color:"Crisp white",hex:"#F4F4F2",fabric:"Cotton poplin",fit:"Collar out over the neckline",note:"Brings in the preppy part of the look.",x:29,y:29},
+      {part:"Bottoms",name:"Baggy jeans",color:"Dark indigo",hex:"#1E3560",fabric:"Rigid denim",fit:"Wide leg, long and stacked",note:"Dark wash balances the light sweatshirt.",x:33,y:74},
+      {part:"Eyewear",name:"Thin metal glasses",color:"Gold",hex:"#C9A24B",fabric:"Wire frame",fit:"Rectangular",note:"Adds a smart, retro touch.",x:30,y:20},
+      {part:"Accessory",name:"Black sunglasses + backpack",color:"Black",hex:"#121212",fabric:"Acetate and nylon",fit:"Hooked on the collar, backpack on both shoulders",note:"A practical look that still feels styled.",x:30,y:37},
+      {part:"Accessory",name:"Striped strap watch",color:"Navy, white and silver",hex:"#1E3560",fabric:"Fabric strap, steel case",fit:"Left wrist",note:"Layered with a beaded bracelet and rings.",x:16,y:63}
+    ]},
+  { img:"4.jpeg", name:"Ink", sub:"Ed Hardy & denim", bg:"#0E0F12", fg:"#F1F1F1", accent:"#3FC7F2", hype:"Y2K ENERGY",
+    text:"A tattoo-art graphic hoodie with loose carpenter jeans. The hoodie carries all the color, so the denim and sneakers stay simple.",
+    chips:["Vibe: Y2K streetwear","Occasion: hangout, concert","Season: fall / winter","Fit: oversized top, baggy bottom"],
+    palette:[["Jet Black","#0E0F12"],["Aqua Script","#3FC7F2"],["Rose Red","#C8323C"],["Stone Blue","#5C7FA8"],["Gold","#C9A24B"]],
+    how:"Let the hoodie be the only graphic. Plain white tee underneath and washed denim keep the busy print readable.",
+    pieces:[
+      {part:"Top",name:"Ed Hardy zip hoodie",color:"Black with aqua, green and red graphics",hex:"#0E0F12",fabric:"Cotton fleece with printed art",fit:"Oversized, full zip",note:"Rose and dagger with a banner, a panther wrapped by a snake, and aqua script lettering across the chest and sleeve.",x:37,y:43},
+      {part:"Layer",name:"White tee",color:"White",hex:"#F4F4F2",fabric:"Cotton jersey",fit:"Regular",note:"A clean neckline that separates the hood from the print.",x:32,y:28},
+      {part:"Bottoms",name:"Carpenter jeans",color:"Mid-wash blue",hex:"#5C7FA8",fabric:"Heavy denim",fit:"Baggy, stacked, with hammer loop and utility pocket",note:"The workwear detail adds Y2K attitude.",x:36,y:78},
+      {part:"Shoes",name:"Low-profile trainers",color:"Black with white stripes",hex:"#121212",fabric:"Suede and leather",fit:"Slim, flat sole",note:"Slim shoes balance the wide jeans.",x:36,y:95},
+      {part:"Accessory",name:"Two-tone watch",color:"Silver and gold with blue dial",hex:"#C9A24B",fabric:"Steel bracelet",fit:"Left wrist",note:"Worn with a gold bracelet and ring, which echo the print colors.",x:35,y:56}
+    ]}
+];
+const DNA = [["Streetwear",95],["Vintage",85],["Y2K",78],["Clean basics",70]];
+
+const $ = s => document.querySelector(s), root = document.documentElement;
+const isTouch = matchMedia("(hover:none)").matches;
+let current = 0;
+
+/* ---------- loader ---------- */
+let n = 0;
+const ld = setInterval(() => {
+  n += 3; if (n >= 100){ n = 100; clearInterval(ld);
+    setTimeout(() => { $("#loader").classList.add("out"); document.body.classList.remove("loading"); document.body.classList.add("go"); }, 250); }
+  $("#count").textContent = n;
+}, 35);
+
+/* ---------- ticker + strip ---------- */
+$("#ticker").textContent = (LOOKS.map(l => l.name.toUpperCase()).join("  ✦  ") + "  ✦  ").repeat(8);
+$("#strip").innerHTML = [...LOOKS, ...LOOKS, ...LOOKS, ...LOOKS].map((l, i) =>
+  `<img src="${l.img}" alt="Look ${l.name}" data-cur="VIEW" data-i="${i % LOOKS.length}" loading="lazy">`).join("");
+
+/* ---------- look buttons ---------- */
+const list = $("#looks");
+LOOKS.forEach((l, i) => {
+  const li = document.createElement("li");
+  li.innerHTML = `<button role="tab" aria-selected="false">${l.name}<small>${l.sub}</small></button>`;
+  li.firstChild.addEventListener("click", () => setLook(i));
+  list.appendChild(li);
+});
+
+function setLook(i){
+  const l = LOOKS[i], frame = $("#frame"), img = $("#lookImg");
+  current = i; frame.classList.add("swap");
+  setTimeout(() => {
+    img.src = l.img; img.alt = `${l.name} look: ${l.pieces.map(p => p.name).join(", ")}`;
+    $("#hs").innerHTML = l.pieces.map((p, k) => `<button data-k="${k}" style="left:${p.x}%;top:${p.y}%" aria-label="${p.name}">${k + 1}<b>${p.name}</b></button>`).join("");
+    frame.classList.remove("swap");
+  }, 300);
+  root.style.setProperty("--bg", l.bg); root.style.setProperty("--fg", l.fg); root.style.setProperty("--accent", l.accent);
+  $("#tag").textContent = `Look 0${i + 1} / 0${LOOKS.length}`;
+  $("#hype").textContent = l.hype;
+  $("#detail").innerHTML = `
+    <p class="why">${l.text}</p>
+    <div class="chips">${l.chips.map(c => `<span>${c}</span>`).join("")}</div>
+    <h3 class="sh">Color palette</h3>
+    <div class="pal">${l.palette.map(c => `<div class="pc"><i style="background:${c[1]}"></i><span>${c[0]}<small>${c[1]}</small></span></div>`).join("")}</div>
+    <h3 class="sh">Piece by piece</h3>
+    <div class="spec">${l.pieces.map((p, k) => `<article data-k="${k}"><span class="n">${k + 1}</span><div>
+      <em>${p.part}</em><h4>${p.name}</h4>
+      <div class="meta"><i style="background:${p.hex}"></i>${p.color}</div>
+      <p><b>Material:</b> ${p.fabric}<br><b>Fit:</b> ${p.fit}<br>${p.note}</p></div></article>`).join("")}</div>
+    <p class="how"><b>How to wear it:</b> ${l.how}</p>`;
+  list.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-selected", k === i));
+}
+/* hover or click a number on the photo to highlight its piece (and the other way around) */
+function mark(k, scroll){
+  document.querySelectorAll("#hs button, .spec article").forEach(el => el.classList.toggle("on", el.dataset.k === String(k)));
+  if (scroll) document.querySelector(`.spec article[data-k="${k}"]`)?.scrollIntoView({ behavior:"smooth", block:"center" });
+}
+$("#hs").addEventListener("click", e => { const b = e.target.closest("button"); if (b){ e.stopPropagation(); mark(b.dataset.k, true); } });
+$("#hs").addEventListener("mouseover", e => { const b = e.target.closest("button"); if (b) mark(b.dataset.k); });
+$("#detail").addEventListener("click", e => { const a = e.target.closest("article"); if (a) mark(a.dataset.k); });
+setLook(0);
+addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") setLook((current + 1) % LOOKS.length);
+  if (e.key === "ArrowLeft") setLook((current - 1 + LOOKS.length) % LOOKS.length);
+});
+
+/* neutral colors on the hero, look colors elsewhere */
+new IntersectionObserver(([e]) => {
+  if (e.isIntersecting){ root.style.setProperty("--bg", "#E4E6E8"); root.style.setProperty("--fg", "#101114"); root.style.setProperty("--accent", "#2338D8"); }
+  else setLook(current);
+}, { threshold: .5 }).observe($("#top"));
+
+/* ---------- 3D tilt on the main photo ---------- */
+const frame = $("#frame");
+frame.addEventListener("mousemove", e => {
+  const r = frame.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  frame.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+});
+frame.addEventListener("mouseleave", () => frame.style.transform = "");
+
+/* ---------- manifesto words ---------- */
+const mani = $("#mani");
+mani.innerHTML = mani.textContent.split(" ").map(w => `<span>${w}</span>`).join(" ");
+const words = [...mani.children];
+function lightWords(){
+  const r = mani.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (r.height + innerHeight * .3)));
+  words.forEach((w, i) => w.classList.toggle("on", i / words.length < p));
+}
+
+/* ---------- style DNA bars ---------- */
+$("#bars").innerHTML = DNA.map(d => `<div class="row"><div><span>${d[0]}</span><span>${d[1]}%</span></div><div class="track"><i data-w="${d[1]}"></i></div></div>`).join("");
+new IntersectionObserver(([e], o) => { if (e.isIntersecting){ document.querySelectorAll("[data-w]").forEach(b => b.style.width = b.dataset.w + "%"); o.disconnect(); } }, { threshold: .4 }).observe($("#bars"));
+
+/* ---------- lightbox ---------- */
+const lb = $("#lb");
+const openLb = (src, alt) => { $("#big").src = src; $("#big").alt = alt; lb.showModal(); };
+frame.addEventListener("click", () => openLb(LOOKS[current].img, LOOKS[current].name));
+document.querySelectorAll(".pic").forEach(p => p.addEventListener("click", () => openLb(p.src, p.alt)));
+$("#strip").addEventListener("click", e => { if (e.target.dataset.i) openLb(LOOKS[e.target.dataset.i].img, LOOKS[e.target.dataset.i].name); });
+$("#close").addEventListener("click", () => lb.close());
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+
+/* ---------- cursor + scroll progress ---------- */
+const cur = $("#cur");
+addEventListener("mousemove", e => {
+  cur.style.transform = `translate(${e.clientX - cur.offsetWidth / 2}px,${e.clientY - cur.offsetHeight / 2}px)`;
+  const t = e.target.closest("[data-cur]");
+  cur.classList.toggle("big", !!t); cur.textContent = t ? t.dataset.cur : "";
+});
+addEventListener("scroll", () => {
+  $("#bar").style.width = (scrollY / (document.documentElement.scrollHeight - innerHeight) * 100) + "%";
+  lightWords();
+}, { passive: true });
+lightWords();
+</script>
+</body>
+</html>
